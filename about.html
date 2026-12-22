@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+     :root {
+      --navy: #14325c;
+      --blue-btn: #16558f;
+      --blue-btn-hover: #104270;
+      --bg: #eef2f6;
+      --card: #ffffff;
+      --border: #d9e0e8;
+      --text: #222b36;
+      --muted: #6c7a89;
+      --danger: #b42318;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: var(--text);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 36px rgba(20, 50, 92, 0.14);
+    }
+
+    .card-header {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      padding: 28px 20px 24px;
+    }
+
+    .lock-badge {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .card-header h1 {
+      font-size: 22px;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+    }
+
+    .card-header p {
+      margin-top: 6px;
+      font-size: 13px;
+      font-style: italic;
+      opacity: 0.9;
+    }
+
+    .card-body {
+      padding: 26px 24px 28px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .input-group:focus-within {
+      border-color: var(--blue-btn);
+      box-shadow: 0 0 0 3px rgba(22, 85, 143, 0.12);
+    }
+
+    .input-prefix {
+      padding: 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+      user-select: none;
+    }
+
+    .input-group input {
+      flex: 1;
+      border: 0;
+      outline: 0;
+      padding: 11px 10px 11px 2px;
+      font-size: 14px;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .icon-btn {
+      border: 0;
+      background: transparent;
+      padding: 0 12px;
+      height: 38px;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .captcha-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .captcha-row .input-group {
+      flex: 1;
+    }
+
+    .captcha-box {
+      width: 128px;
+      height: 40px;
+      border-radius: 6px;
+      background: var(--navy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: "Courier New", monospace;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      user-select: none;
+      transform: skewX(-10deg);
+      border: 1px solid #0d223f;
+    }
+
+    .refresh-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      width: 38px;
+      height: 40px;
+      cursor: pointer;
+      font-size: 17px;
+      color: var(--text);
+    }
+
+    .refresh-btn:hover {
+      background: #f5f7fa;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      padding: 11px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--blue-btn);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-btn-hover);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f6f8fa;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .chip-link {
+      font-size: 12px;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fafbfd;
+    }
+
+    .chip-link:hover {
+      color: var(--navy);
+      border-color: #b8c4d2;
+    }
+
+    .message {
+      margin-top: 14px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 18px;
+      color: var(--danger);
+    }
+
+    .message.ok {
+      color: #067647;
+    }
+  </style>
+</head>
+<body>
+    <main class="login-card">
+    <header class="card-header">
+      <div class="lock-badge" aria-hidden="true">🔒</div>
+      <h1>LOG IN</h1>
+      <p>Student User for postmetric students</p>
+    </header>
+
+    <form class="card-body" id="loginForm" novalidate>
+      <div class="field">
+        <label for="studentId">Student ID *</label>
+        <div class="input-group">
+          <span class="input-prefix" aria-hidden="true">👤</span>
+          <input id="studentId" name="studentId" type="text" placeholder="Enter Student ID" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password *</label>
+        <div class="input-group">
+          <span class="input-prefix" aria-hidden="true">🔑</span>
+          <input id="password" name="password" type="password" placeholder="Enter Password" required />
+          <button type="button" class="icon-btn" id="togglePassword" aria-label="Show or hide password">👁️</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="captchaInput">Security Verification *</label>
+        <div class="captcha-row">
+          <div class="input-group">
+            <span class="input-prefix" aria-hidden="true">🛡️</span>
+            <input id="captchaInput" name="captchaInput" type="text" placeholder="Enter code" required />
+          </div>
+          <div class="captcha-box" id="captchaDisplay" aria-label="Captcha code"></div>
+          <button type="button" class="refresh-btn" id="refreshCaptcha" title="Refresh code" aria-label="Refresh code">↻</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary"><a href="from.html">↪️ Log In</a></button>
+        <button type="button" class="btn btn-secondary" id="cancelBtn"><a href="home.html">⊗ Cancel</a></button>
+      </div>
+
+      <div class="links">
+        <a href="#forgot" class="chip-link" id="forgotLink">Forgot Password?</a>
+        <a href="#ssp" class="chip-link" id="sspLink">Know SSP ID</a>
+        <a href="#nsp" class="chip-link" id="nspLink">Know NSP ID</a>
+      </div>
+
+      <p class="message" id="formMessage" role="status"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const studentId = document.getElementById("studentId");
+    const password = document.getElementById("password");
+    const captchaInput = document.getElementById("captchaInput");
+    const captchaDisplay = document.getElementById("captchaDisplay");
+    const togglePassword = document.getElementById("togglePassword");
+    const refreshCaptcha = document.getElementById("refreshCaptcha");
+    const cancelBtn = document.getElementById("cancelBtn");
+    const formMessage = document.getElementById("formMessage");
+
+    let currentCaptcha = "";
+
+    function generateCaptcha(length = 5) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < length; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      currentCaptcha = code;
+      captchaDisplay.textContent = code;
+    }
+
+    togglePassword.addEventListener("click", () => {
+      const isHidden = password.type === "password";
+      password.type = isHidden ? "text" : "password";
+    });
+
+    refreshCaptcha.addEventListener("click", () => {
+      generateCaptcha();
+      captchaInput.value = "";
+      formMessage.textContent = "";
+    });
+
+    cancelBtn.addEventListener("click", () => {
+      form.reset();
+      generateCaptcha();
+      formMessage.textContent = "";
+      formMessage.className = "message";
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formMessage.className = "message";
+
+      if (!studentId.value.trim() || !password.value.trim()) {
+        formMessage.textContent = "Please enter both Student ID and Password.";
+        return;
+      }
+
+      if (captchaInput.value.trim().toUpperCase() !== currentCaptcha) {
+        formMessage.textContent = "Security verification code does not match.";
+        generateCaptcha();
+        captchaInput.value = "";
+        return;
+      }
+
+      formMessage.className = "message ok";
+      formMessage.textContent = "Validation passed (connect this to your backend auth API).";
+    });
+
+    generateCaptcha();
+  </script>
+</body>
+</html>
+</body>
+</html>

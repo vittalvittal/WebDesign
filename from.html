@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scholarship Application Form</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f8f7;
+        }
+
+        .header {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            height: 50px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 22px;
+            color: black;
+        }
+
+        .header p {
+            font-size: 14px;
+        }
+
+        .main-title {
+            margin-top: 85px;
+            color: #72947d;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            max-width: 530px;
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 23px;
+            color: #647d6b;
+            margin-bottom: 30px;
+        }
+
+        .form-box {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 25px 30px;
+            margin-bottom: 15px;
+            background: white;
+        }
+
+        label {
+            display: inline-block;
+            padding: 14px;
+            background: #f8f8f8;
+            color: #718b79;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px;
+            box-sizing: border-box;
+            border: 2px solid #d1d7d0;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #72947d;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #72947d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        #success {
+    color: green;
+    font-weight: bold;
+    margin-top: 20px;
+    display: none;
+}
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h2>Karntaka Government Scholarship</h2>
+        <p>Scholarship for Student</p>
+
+        
+    </div>
+
+    <div class="container" id="myfrom">
+
+        <h2 class="section-title">
+            ── SCHOLARSHIP APPLICATION FORM ──
+
+        </h2>
+
+        <div class="form-box">
+            <label>1. AADHAR NO:</label>
+            <input type="text" placeholder="ENTER YOUR AADHAR NUMBER">
+        </div>
+
+        <div class="form-box">
+            <label>2. NAME:</label>
+            <input type="text" placeholder="Enter your name">
+        </div>
+
+        <div class="form-box">
+            <label>3. FATHER NAME:</label>
+            <input type="text" placeholder="Enter father name">
+        </div>
+
+        <div class="form-box">
+            <label>4. ADDRESS:</label>
+            <input type="text" placeholder="Enter your address">
+        </div>
+
+        <div class="form-box">
+            <label>5. MOBILE NO:</label>
+            <input type="tel" placeholder="Enter mobile number">
+        </div>
+
+        <div class="form-box">
+            <label>6. DATE OF BIRTH:</label>
+            <input type="date">
+        </div>
+
+        <div class="form-box">
+            <label>7. COUNTRY:</label>
+            <input type="text" placeholder="India">
+        </div>
+
+      <a href="submit">  <button type="submit"><a href="submit.html">SUBMIT APPLICATION</a></button>
+</a>
+<p id="success">
+✓ Application Submitted Successfully!
+</p>
+
+    </div>
+    
+        <script>
+document.getElementById("myForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("success").style.display = "block";
+
+    this.reset();
+
+});
+    </SCript>
+
+</body>
+</html>
